@@ -1,4 +1,0 @@
-zone "edutech.local" { type primary; file "/etc/bind/db.edutech.local"; };
-zone "10.20.10.in-addr.arpa" { type primary; file "/etc/bind/db.10"; };
-zone "20.20.10.in-addr.arpa" { type primary; file "/etc/bind/db.20"; };
-zone "30.20.10.in-addr.arpa" { type primary; file "/etc/bind/db.30"; };
