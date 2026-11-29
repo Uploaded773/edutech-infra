@@ -8,7 +8,7 @@ Nginx, authentification LDAP/SSSD, Samba/CUPS, observabilite, sauvegardes et SSH
 | Dossier | Contenu |
 | --- | --- |
 | `application/app` | Application, conteneurs et configuration Nginx |
-| `dns-dhcp` | Declaration des zones DNS presente dans l'archive source |
+| `dns-dhcp` | Déclarations BIND9, zones directes et inverses et configuration Kea |
 | `ldap-samba-cups` | Authentification, partages et impression |
 | `observabilite/obs` | Prometheus, Grafana, tableau de bord et webhook |
 | `reseau` | Netplan et captures de configuration du laboratoire |
@@ -17,8 +17,7 @@ Nginx, authentification LDAP/SSSD, Samba/CUPS, observabilite, sauvegardes et SSH
 
 Les adresses privees, le domaine `edutech.local` et le compte technique `edadmin`
 sont conserves pour comprendre le laboratoire. Les fichiers sont un export de
-configuration, pas un installateur complet. Certains fichiers references (zones DNS,
-certificats, environnement Restic) doivent etre prepares separement. Les chemins
+configuration, pas un installateur complet. Les certificats, leurs clés et l’environnement privé Restic sont à préparer séparément. Les chemins
 `/home/edadmin/edutech-kit/app` des sauvegardes correspondent a l'installation
 d'origine et doivent etre adaptes si les fichiers sont installes ailleurs.
 
@@ -69,3 +68,7 @@ deja ete publies ou partages publiquement, les remplacer dans les services conce
 et nettoyer l'historique du depot existant.
 
 Voir `documentation/REVISION_PUBLICATION.md` pour la portee de la revision.
+
+## Complément vérifié sur les VM
+
+Cette copie de remise complète l’export du dépôt privé. Le manifeste compare les fichiers exportés aux octets présents dans les VM. Le fichier Nginx fourni ici est la version déployée, avec HSTS actif. Les configurations de cron et de logrotate se trouvent sous sauvegardes/app01 et sauvegardes/infra01. Les configurations réseau décrivent exclusivement le laboratoire. Le compte du professeur n’a pas été communiqué. Cette archive peut accompagner le rapport dans Léa.

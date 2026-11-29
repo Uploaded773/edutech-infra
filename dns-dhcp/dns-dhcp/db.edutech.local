@@ -1,0 +1,11 @@
+$TTL 300
+@ IN SOA infra01.edutech.local. admin.edutech.local. (
+ 2026111701 3600 900 604800 300 )
+  IN NS infra01.edutech.local.
+infra01 IN A 10.20.20.10
+app01 IN A 10.20.10.20
+portal IN A 10.20.10.20
+bastion01 IN A 10.20.30.10
+obs01 IN A 10.20.30.20
+client01 IN A 10.20.20.100
+gw01 IN A 10.20.30.1
