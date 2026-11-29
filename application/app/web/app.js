@@ -1,0 +1,3 @@
+const list=document.querySelector('#list'), status=document.querySelector('#status');
+async function load(options){try{const r=await fetch('/api/courses',options);if(!r.ok)throw Error('HTTP '+r.status);const rows=await r.json();list.replaceChildren();for(const row of rows){const li=document.createElement('li');li.textContent=row.id+' - '+row.name;list.append(li)}status.textContent='API et base de données disponibles'}catch(e){status.textContent=e.message}}
+document.querySelector('#f').onsubmit=e=>{e.preventDefault();load({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.querySelector('#name').value})})};load();
